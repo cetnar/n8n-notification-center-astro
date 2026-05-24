@@ -7,7 +7,7 @@ This is an Astro 6 SSR app with React islands, TypeScript, Tailwind 4, Supabase 
 - Do not edit anything under `context/archive/`; archived changes are immutable.
 - Keep Supabase secrets server-only. `SUPABASE_URL` and `SUPABASE_KEY` are declared in @astro.config.mjs and read through `astro:env/server`; do not expose them through client code.
 - Add protected routes by editing `PROTECTED_ROUTES` in @src/middleware.ts, not by duplicating auth checks page by page.
-- For Cloudflare SSR, API routes under `src/pages/api/` must opt out of prerendering when needed; mirror the existing auth endpoint shape.
+- For Cloudflare SSR, API handlers should export typed uppercase methods such as `POST: APIRoute`, matching @src/pages/api/auth/signin.ts; add `export const prerender = false` only for routes that would otherwise be prerendered.
 
 ## Commands
 
@@ -27,7 +27,7 @@ This is an Astro 6 SSR app with React islands, TypeScript, Tailwind 4, Supabase 
 
 ## Coding Conventions
 
-Use the `@/*` path alias from @tsconfig.json for source imports. Prefer Astro components for static/layout work and React only where client interactivity is required. Use `cn()` from @src/lib/utils.ts for conditional Tailwind class composition instead of manual class string concatenation. Keep React components named in PascalCase and exported consistently with neighboring files.
+Use the `@/*` path alias from @tsconfig.json for source imports. Prefer Astro components for static/layout work and React only where client interactivity is required. Use `cn()` from @src/lib/utils.ts for conditional Tailwind class composition instead of manual class string concatenation. Use default exports for page-level React islands such as @src/components/auth/SignInForm.tsx, and named exports for reusable shared components such as @src/components/auth/FormField.tsx.
 
 ## Testing And CI
 
